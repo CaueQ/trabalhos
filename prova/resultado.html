@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='silver.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    {% if erros %}
+
+        <h2>Foram encontrados erros:</h2>
+
+        <ul>
+            {% for erro in erros %}
+                <li>{{ erro }}</li>
+            {% endfor %}
+        </ul>
+
+        <a href="/">Voltar</a>
+
+    {% else %}
+
+        <h2>Cadastro realizado com sucesso!</h2>
+
+        <p><strong>Nome:</strong> {{ aluno.nome }}</p>
+        <p><strong>E-mail:</strong> {{ aluno.email }}</p>
+        <p><strong>Telefone:</strong> {{ aluno.telefone }}</p>
+        <p><strong>CPF:</strong> {{ aluno.cpf }}</p>
+        <p><strong>Cidade:</strong> {{ aluno.cidade }}</p>
+        <p><strong>Estado:</strong> {{ aluno.estado }}</p>
+        <p><strong>Curso:</strong> {{ aluno.curso }}</p>
+        <p><strong>Idade:</strong> {{ aluno.idade }}</p>
+
+        <a href="/">Novo Cadastro</a>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
